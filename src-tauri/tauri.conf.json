@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Arkabotics AI Studio",
+  "version": "0.2.2",
+  "identifier": "com.arkabotics.studio",
+  "build": {
+    "beforeDevCommand": "npm.cmd run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm.cmd run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Arkabotics AI Studio",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 760,
+        "minHeight": 570,
+        "center": true,
+        "backgroundColor": "#0d0e13"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "capabilities": [{ "identifier": "main-local", "windows": ["main"], "permissions": [] }]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "useLocalToolsDir": true,
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

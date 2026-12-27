@@ -1,0 +1,131 @@
+dialog {
+  margin: auto;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--raised);
+  border-radius: 19px;
+  border: 1px solid var(--stroke2);
+  box-shadow: 0 22px 80px #0005;
+  color: var(--primary);
+  width: min(450px, 92vw);
+  font-size: 13px;
+}
+dialog.wide {
+  width: min(590px, 92vw);
+}
+dialog::backdrop {
+  background: #05061091;
+  backdrop-filter: blur(4px);
+}
+dialog section {
+  padding: 21px 24px;
+}
+dialog header {
+  margin-bottom: 20px;
+}
+dialog h2 {
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+dialog label {
+  display: block;
+  font-weight: 510;
+  margin: 15px 0 6px;
+}
+dialog p {
+  color: var(--muted);
+  margin-block: 8px;
+  font-size: 13px;
+}
+dialog footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+dialog .field,
+.segments {
+  border: 1px solid var(--stroke2);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--primary);
+  display: flex;
+}
+.field {
+  width: 100%;
+  padding: 10px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+.segments {
+  padding: 3px;
+  gap: 3px;
+}
+.segments button {
+  padding: 6px 9px;
+  font-size: 12px;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.segments button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.segments svg {
+  width: 15px;
+}
+.segments.fill button {
+  flex: 1;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.setting label {
+  margin: 0;
+}
+dialog input {
+  accent-color: var(--accent2);
+}
+.model-list {
+  max-height: 46vh;
+  overflow: auto;
+  margin: 12px 0;
+}
+.model-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--stroke);
+  gap: 10px;
+  padding: 12px 5px;
+}
+.model-row .secondary {
+  font-size: 12px;
+  padding: 6px 10px;
+  width: 80px;
+}
+.model-row small {
+  display: block;
+  margin-top: 1px;
+}
+.model-row b {
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.model-row > svg {
+  color: var(--dim);
+  margin-right: 3px;
+}
+.details {
+  padding: 13px 16px;
+  background: var(--card);
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.details p {
+  margin: 4px 0 0;
+}

@@ -1,0 +1,42 @@
+[package]
+name = "arkabotics"
+version = "0.2.2"
+edition = "2021"
+description = "Arkabotics AI Studio desktop"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream"] }
+rusqlite = { version = "0.38", features = ["bundled"] }
+tokio = { version = "1", features = ["macros", "time", "sync", "rt-multi-thread"] }
+tokio-util = "0.7"
+ignore = "0.4"
+grep-regex = "0.1"
+grep-searcher = "0.1"
+rfd = "0.18"
+sha2 = "0.11"
+sha1 = "0.11"
+pdf-extract = "0.12"
+quick-xml = "0.42"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+tempfile = "3"
+junction = "2"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+strip = "symbols"
