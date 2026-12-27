@@ -8,23 +8,23 @@ The v0.2.1 interface switched conversation scopes correctly, but the shared syst
 - `cargo fmt --check`, `cargo clippy --locked --offline --all-targets -- -D warnings` and `cargo test --locked --offline` passed. All 24 deterministic tests passed. Four opt-in checks are separate. The file symlink privilege limitation below remains unchanged.
 - New tests cover normal and project instructions, a project with no sources, attachment rejection outside a project and prior assistant text mentioning source warnings. The HTTP test also checks the system message serialized for Ollama.
 - All three opt-in local inference tests passed. With `qwen3.5:4b` and 8,192 tokens, `live_qwen_dma` answered a DMA question directly in both a fresh Chat and a Chat with an earlier source warning. Only the project answer included the synthetic prototype codename and `[S1]`. The test used a private in-memory database. The two `live_ollama` checks streamed Llama 3.2 and Phi-3 replies and verified that Llama 3.2 retrieved a project note and Studio recorded its label.
-- Built the production Windows executable, [portable ZIP](../release/Arkabotics-AI-Studio-0.2.2-x64-portable.zip) and [MSI](../release/Arkabotics-AI-Studio-0.2.2-x64.msi). Verified [checksums](../release/SHA256SUMS-0.2.2.txt), executable version, production app ID, matching EXE and WebView2 loader in both packages, shortcut targets and all 133 installer event references. The unsigned MSI was inspected without installation. Inference was tested at the native service and adapter layers. The production app was not opened against the user's chats.
+- Built the production Windows executable, portable ZIP and MSI. Verified checksums, executable version, production app ID, matching EXE and WebView2 loader in both packages, shortcut targets and all 133 installer event references. The unsigned MSI was inspected without installation. Inference was tested at the native service and adapter layers. The production app was not opened against the user's chats.
 
 ## Phase 2 update · v0.2.1 · Chat and Project navigation
 
 The header now has separate **Chat** and **Project** buttons. Normal chat uses a simpler home screen. Project opens the library on the right and preserves normal chat history on the left. Its **Chats** tab contains the selected project's searchable conversations. The top Chat control, × and Leave project all restore normal chat. The separate collapse icon keeps project context active.
 
-Updated the app header, composer, sidebar, shared ChatHistory, chat and project state, ProjectPanel, styles, tests, versions and launch guide. No schema, permission or inference changes. See the [switching guide](../README.md#switch-between-chat-and-project) for draft lifetime and shortcuts.
+Updated the app header, composer, sidebar, shared ChatHistory, chat and project state, ProjectPanel, styles, tests, versions and launch guide. No schema, permission or inference changes. See the [switching guide](GETTING_STARTED.md#try-a-project) for draft lifetime and shortcuts.
 
 - `npm.cmd run check` passed lint, TypeScript and 11 tests. The new interactions cover returning to normal chat with its draft, switching between saved histories, reselecting a project, hiding the right sidebar and clearing project attachments on exit. The tests inspect the conversation, project ID and picks sent to the service.
 - `npm.cmd run build` passed with the same lazy Monaco size warning. Rust formatting, locked offline Clippy with warnings denied and 22 deterministic Rust tests passed. Two opt-in tests passed against Ollama 0.40.24, including retrieval of a synthetic project codename. Llama 3.2 and Phi-3 streamed 93 and 96 frames respectively. The separate file symlink prerequisite documented below is unchanged.
 
 - Launched the optimized Modes QA build with a separate app ID. Observed the two header controls, Chat home, normal history sidebar, project chooser and right-side library. Stopped desktop input when user activity was detected. Draft restoration and switching between populated histories were tested through React DOM.
-- Rebuilt the production executable, [portable ZIP](../release/Arkabotics-AI-Studio-0.2.1-x64-portable.zip) and [MSI](../release/Arkabotics-AI-Studio-0.2.1-x64.msi). Checked the production app ID and matched the executable and loader across the release, ZIP and MSI. Verified checksums for all three releases, all ZIP license entries, both launch shortcuts and all 133 installer event references against 217 controls. The unsigned MSI was inspected without installation. The production database was not opened during this check.
+- Rebuilt the production executable, portable ZIP and MSI. Checked the production app ID and matched the executable and loader across the release, ZIP and MSI. Verified checksums for all three releases, all ZIP license entries, both launch shortcuts and all 133 installer event references against 217 controls. The unsigned MSI was inspected without installation. The production database was not opened during this check.
 
 ## Phase 2 · v0.2.0 · Project workspace
 
-Implemented and packaged for Windows x64. The active project supplies the main chat with the brief, selected and pinned passages, plus ranked excerpts. Older revisions can be compared explicitly. Switching or leaving scopes the chat list. Sources, labels and decisions persist in SQLite. See the [PCB walkthrough](../README.md#use-project-for-a-pcb-redesign), [architecture](ARCHITECTURE.md) and [security boundaries](SECURITY.md).
+Implemented and packaged for Windows x64. The active project supplies the main chat with the brief, selected and pinned passages, plus ranked excerpts. Older revisions can be compared explicitly. Switching or leaving scopes the chat list. Sources, labels and decisions persist in SQLite. See the [PCB walkthrough](GETTING_STARTED.md#try-a-project), [architecture](ARCHITECTURE.md) and [security boundaries](SECURITY.md).
 
 **Gate status.** Phase 1 passed revalidation. One Phase 2 check remains blocked. Windows denied file symlink creation with error 1314. Phase 3 has not started.
 
@@ -49,9 +49,9 @@ Implemented and packaged for Windows x64. The active project supplies the main c
 
 ### Package inspection
 
-- [Portable ZIP](../release/Arkabotics-AI-Studio-0.2.0-x64-portable.zip), [MSI](../release/Arkabotics-AI-Studio-0.2.0-x64.msi) and [checksums](../release/SHA256SUMS-0.2.0.txt) coexist with the original v0.1.0 packages. Both versions passed checksum checks. The v0.2.0 executable and WebView2 loader in both packages matched the release build by SHA-256. All six ZIP license files matched the portable directory.
+- Portable ZIP, MSI and checksums coexist with the original v0.1.0 packages. Both versions passed checksum checks. The v0.2.0 executable and WebView2 loader in both packages matched the release build by SHA-256. All six ZIP license files matched the portable directory.
 - WiX Dark reported omitted dialog references in its decompiled view. Reading the original Windows Installer tables confirmed 133 events, 217 controls and zero unmatched references. Desktop and Start menu shortcuts target the application. The unsigned packages have not been installed or tested on a clean machine.
-- The production build has not been opened against the user's database. Close earlier versions before upgrading. Test data in the QA profile is independent of production. Use the [launch instructions](../README.md#run-the-windows-build).
+- The production build has not been opened against the user's database. Close earlier versions before upgrading. Test data in the QA profile is independent of production. Use the [launch instructions](../README.md#quick-start).
 
 ## Historical record · Phase 1 · v0.1.0 · 14 December 2026
 
@@ -94,3 +94,17 @@ Windows security blocked the NSIS helper archive before checksum verification. T
 The app supports standard chat only. The provider implements version, tags, show, ps and chat. Model acquisition, explicit unload controls, embeddings, attachments, project indexing, automated tools, code editing, advanced operating modes and benchmarks are outside this milestone. The context budget is an estimate. Sensitive text detection is heuristic. History is stored in plaintext. See [security](SECURITY.md).
 
 Clean-machine installer validation remains part of Phase 7.
+
+## Repository documentation and checks
+
+The public README now links to Windows installation, Ollama tuning, source builds,
+and contribution guidance. The Windows workflow is configured to run the frontend
+build and deterministic frontend and Rust checks on pushes to main and pull
+requests. Windows workflow execution requires GitHub Actions.
+
+- Local Markdown links and workflow YAML validated. Lint, TypeScript, all 11
+  frontend tests, and the production frontend build passed in the Debian
+  development environment. Vite reported the existing Monaco bundle size warning.
+- Rust formatting passed. Clippy and Rust tests stopped before compilation of
+  ATLAS because GLib development files were missing. Windows CI and live
+  inference were not exercised.

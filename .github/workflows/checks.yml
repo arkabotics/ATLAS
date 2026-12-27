@@ -1,0 +1,29 @@
+name: Windows checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - run: cargo +stable fmt --check
+        working-directory: src-tauri
+      - run: cargo +stable clippy --locked --all-targets -- -D warnings
+        working-directory: src-tauri
+      - run: cargo +stable test --locked
+        working-directory: src-tauri

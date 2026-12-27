@@ -1,5 +1,18 @@
 # Architecture
 
+ATLAS is a desktop application with a React webview and a Rust backend. Ollama runs as a separate local service.
+
+```mermaid
+flowchart LR
+    UI["React webview"] -->|"Typed Tauri commands"| Native["Rust backend"]
+    Native -->|"Streaming replies"| UI
+    Native -->|"Loopback HTTP"| Ollama["Local Ollama service"]
+    Native --> DB["Local SQLite database"]
+    Native --> Files["User-authorized project files"]
+```
+
+Start with [the UI service](../src/services/studio.ts) and [the Tauri command registration](../src-tauri/src/lib.rs) when tracing a feature across the desktop boundary. The [application service](../src-tauri/src/studio.rs) handles inference and cancellation. The [workspace module](../src-tauri/src/workspace/) handles project files, indexing, retrieval, and editor operations.
+
 ## Desktop foundation
 
 One Tauri 2 process hosts a React and TypeScript webview. Vite bundles local fonts and styles. The UI owns ephemeral drafts, navigation and stream presentation. A typed service translates user actions into narrowly scoped Tauri commands and receives incremental updates via a per-request channel.
