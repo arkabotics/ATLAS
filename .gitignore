@@ -6,5 +6,22 @@ src-tauri/target/
 src-tauri/gen/
 *.log
 *.sqlite*
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+# Local configuration, credentials, and Windows signing keys
 .env*
+.npmrc
+.npmrc.local
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
+# Local Ollama data and copied application profiles
+.ollama/
+com.arkabotics.studio/
+com.arkabotics.studio.qa/
+*.gguf
 .DS_Store
